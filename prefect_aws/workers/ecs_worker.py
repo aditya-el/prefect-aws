@@ -238,7 +238,7 @@ class ECSJobConfiguration(BaseJobConfiguration):
     container_name: Optional[str] = Field(default=None)
     cluster: Optional[str] = Field(default=None)
 
-    @root_validator
+    @root_validator(skip_on_failure=True)
     def task_run_request_requires_arn_if_no_task_definition_given(cls, values) -> dict:
         """
         If no task definition is provided, a task definition ARN must be present on the
@@ -253,7 +253,7 @@ class ECSJobConfiguration(BaseJobConfiguration):
             )
         return values
 
-    @root_validator
+    @root_validator(skip_on_failure=True)
     def container_name_default_from_task_definition(cls, values) -> dict:
         """
         Infers the container name from the task definition if not provided.
@@ -282,7 +282,7 @@ class ECSJobConfiguration(BaseJobConfiguration):
             values["configure_cloudwatch_logs"] = values.get("stream_output")
         return values
 
-    @root_validator
+    @root_validator(skip_on_failure=True)
     def configure_cloudwatch_logs_requires_execution_role_arn(
         cls, values: dict
     ) -> dict:
@@ -305,7 +305,7 @@ class ECSJobConfiguration(BaseJobConfiguration):
             )
         return values
 
-    @root_validator
+    @root_validator(skip_on_failure=True)
     def cloudwatch_logs_options_requires_configure_cloudwatch_logs(
         cls, values: dict
     ) -> dict:
@@ -322,7 +322,7 @@ class ECSJobConfiguration(BaseJobConfiguration):
             )
         return values
 
-    @root_validator
+    @root_validator(skip_on_failure=True)
     def network_configuration_requires_vpc_id(cls, values: dict) -> dict:
         """
         Enforces a `vpc_id` is provided when custom network configuration mode is

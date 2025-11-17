@@ -74,7 +74,7 @@ class AwsClientParameters(BaseModel):
             return value.__dict__["_user_provided_options"]
         return value
 
-    @root_validator
+    @root_validator(skip_on_failure=True)
     def deprecated_verify_cert_path(cls, values: Dict[str, Any]) -> Dict[str, Any]:
         """
         If verify is not a bool, raise a warning.
@@ -93,7 +93,7 @@ class AwsClientParameters(BaseModel):
             )
         return values
 
-    @root_validator
+    @root_validator(skip_on_failure=True)
     def verify_cert_path_and_verify(cls, values: Dict[str, Any]) -> Dict[str, Any]:
         """
         If verify_cert_path is set but verify is False, raise a warning.
