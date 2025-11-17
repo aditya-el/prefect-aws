@@ -475,7 +475,7 @@ class ECSTask(Infrastructure):
             values["configure_cloudwatch_logs"] = values.get("stream_output")
         return values
 
-    @root_validator
+    @root_validator(skip_on_failure=True)
     def configure_cloudwatch_logs_requires_execution_role_arn(
         cls, values: dict
     ) -> dict:
@@ -497,7 +497,7 @@ class ECSTask(Infrastructure):
             )
         return values
 
-    @root_validator
+    @root_validator(skip_on_failure=True)
     def cloudwatch_logs_options_requires_configure_cloudwatch_logs(
         cls, values: dict
     ) -> dict:
